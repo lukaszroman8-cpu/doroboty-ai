@@ -129,6 +129,11 @@ export function PrivacyPage() {
           scenariusz, w tym notatki.
         </p>
         <p>
+          Opublikowana wersja może zapisywać w PostHog (serwery w UE) wejścia na podstrony i
+          kliknięcia przycisków, żeby sprawdzić, jak działa prototyp. Nie zapisuje tekstu wpisanego
+          w formularze ani nagrań sesji.
+        </p>
+        <p>
           Możesz usunąć zmiany przyciskiem „Resetuj scenariusz” w ustawieniach lub wyczyścić dane
           witryny w przeglądarce. Hosting może prowadzić własne logi dostępu.
         </p>

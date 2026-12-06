@@ -5,7 +5,7 @@ Instrukcja dla właściciela projektu. Dotyczy pilota: właściciel i kilka osó
 ## Co właściwie publikujemy
 
 - Zwykłą stronę statyczną: pliki z katalogu `dist/` po `npm run build`.
-- Bez serwera, bazy danych, kont i kluczy. Nie trzeba ustawiać żadnych zmiennych środowiskowych.
+- Bez serwera, bazy danych i kont. Jedyne zmienne środowiskowe to opcjonalna analityka PostHog (punkt 2a).
 - Dane testerów zostają w ich przeglądarkach (localStorage). Hosting ich nie widzi, a nowa wersja strony ich nie usuwa.
 - Adresy w aplikacji zaczynają się od `/#/`, więc Vercel nie potrzebuje pliku `vercel.json` z przekierowaniami.
 
@@ -37,9 +37,22 @@ Instrukcja dla właściciela projektu. Dotyczy pilota: właściciel i kilka osó
    - **Build Command**: `npm run build`
    - **Output Directory**: `dist`
    - **Root Directory**: katalog główny repozytorium (bez zmian)
-   - **Environment Variables**: nic nie dodawaj
+   - **Environment Variables**: na start nic nie dodawaj (PostHog: punkt 2a)
 5. Kliknij **Deploy** i poczekaj na koniec budowania.
 6. Odtąd każda zmiana wysłana do `main` publikuje się sama. Inne gałęzie dostają osobne adresy podglądu.
+
+## 2a. Analityka PostHog (opcjonalnie)
+
+Strona zbiera wejścia na podstrony i kliknięcia (PostHog Autocapture) tylko wtedy, gdy build dostanie klucz projektu. Bez klucza (lokalnie, w testach) nic nie jest wysyłane.
+
+1. Vercel → projekt → **Settings** → **Environment Variables**, środowisko **Production** (opcjonalnie też Preview):
+   - `VITE_POSTHOG_KEY` = token projektu PostHog (`phc_...`, publiczny z założenia; PostHog → Settings → Project → General),
+   - `VITE_POSTHOG_HOST` = `https://eu.i.posthog.com` (region EU) albo `https://us.i.posthog.com` (US).
+2. Zmienne trafiają do strony w momencie budowania. Po ich dodaniu lub zmianie zrób nowe wdrożenie (**Deployments → ⋮ → Redeploy**) albo wyślij nowy commit.
+3. Nie wpisuj tu kluczy `phx_...` (Personal API key) — są tajne i strona ich nie potrzebuje.
+4. Kontrola: otwórz stronę produkcyjną (bez blokera reklam), kliknij przycisk, a w PostHogu **Activity → Live** sprawdź `Pageview` i `Autocapture`.
+
+Formularze i rekordy z wolnym tekstem mają klasę `ph-no-capture`, a nagrywanie sesji jest wyłączone w kodzie.
 
 ## 3. Wersja Node.js — sprawdź w logu budowania
 
@@ -98,6 +111,7 @@ Logi działania strony są w Vercel przechowywane na planie Hobby tylko przez 1 
 - Vite na Vercel: https://vercel.com/docs/frameworks/frontend/vite
 - Wersje Node.js: https://vercel.com/docs/functions/runtimes/node-js/node-js-versions
 - Instant Rollback: https://vercel.com/docs/instant-rollback
+- PostHog Autocapture: https://posthog.com/docs/product-analytics/autocapture
 - Plan Hobby: https://vercel.com/docs/plans/hobby
 - Limity: https://vercel.com/docs/limits
 - Logi: https://vercel.com/docs/deployments/logs

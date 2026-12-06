@@ -138,7 +138,7 @@ export function EmployerJobEditor() {
   return (
     <>
       <PageTitle>{existing ? "Edytuj ofertę" : "Nowa oferta"}</PageTitle>
-      <form className="prototype-form" onSubmit={publish}>
+      <form className="prototype-form ph-no-capture" onSubmit={publish}>
         <Field label="Nazwa stanowiska">
           <Input
             required
@@ -292,7 +292,7 @@ export function CompanyEditor() {
   return (
     <>
       <PageTitle>Twoja organizacja</PageTitle>
-      <form className="prototype-panel prototype-form" onSubmit={save}>
+      <form className="prototype-panel prototype-form ph-no-capture" onSubmit={save}>
         <Field label="Nazwa firmy">
           <Input name="name" required maxLength={200} defaultValue={company.name} />
         </Field>
