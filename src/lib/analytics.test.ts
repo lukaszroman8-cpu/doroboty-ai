@@ -25,7 +25,7 @@ describe("initAnalytics", () => {
     expect(init).toHaveBeenCalledWith("phc_test", {
       api_host: "https://eu.i.posthog.com",
       autocapture: true,
-      capture_pageview: "history_change",
+      capture_pageview: { path: true, search: true, hash: true },
       person_profiles: "identified_only",
       disable_session_recording: true,
     });

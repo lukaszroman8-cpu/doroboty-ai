@@ -21,8 +21,8 @@ export function initAnalytics(env: ImportMetaEnv = import.meta.env): boolean {
   posthog.init(key, {
     api_host: host,
     autocapture: true,
-    // Hash routes change through the History API, so this records each view.
-    capture_pageview: "history_change",
+    // Routes live in location.hash, which "history_change" ignores (pathname only).
+    capture_pageview: { path: true, search: true, hash: true },
     person_profiles: "identified_only",
     disable_session_recording: true,
   });
